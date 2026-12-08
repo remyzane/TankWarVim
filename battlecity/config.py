@@ -158,7 +158,7 @@ PLAYER_BULLETS_PRIORITY = False
 # CONTROLS: fire, up, right, down, left for players 1 and 2 (player 3 uses gamepad only)
 # can be changed on settings screen
 DEFAULT_PLAYER_CONTROLS = [
-	[pygame.K_j, pygame.K_w, pygame.K_d, pygame.K_s, pygame.K_a],
+	[pygame.K_x, pygame.K_k, pygame.K_l, pygame.K_j, pygame.K_h],
 	[pygame.K_RSHIFT, pygame.K_UP, pygame.K_RIGHT, pygame.K_DOWN, pygame.K_LEFT],
 ]
 PLAYER_CONTROLS = [list(controls) for controls in DEFAULT_PLAYER_CONTROLS]

@@ -162,7 +162,7 @@ class Tank():
 		self.bonus = None
 
 		# navigation keys: fire, up, right, down, left
-		self.controls = [pygame.K_j, pygame.K_w, pygame.K_d, pygame.K_s, pygame.K_a]
+		self.controls = [pygame.K_x, pygame.K_k, pygame.K_l, pygame.K_j, pygame.K_h]
 
 		# currently pressed buttons (navigation only)
 		self.pressed = [False] * 4
