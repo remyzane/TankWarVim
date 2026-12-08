@@ -4,7 +4,6 @@
 Values can be changed here. Difficulty presets (PRESETS) override some of them,
 settings screen changes and saves others (.settings.json).
 """
-
 import os, pygame, time, random, uuid, sys, argparse, json
 from pygame.locals import *
 
@@ -14,9 +13,28 @@ from pygame.locals import *
 NES_VERSIONS = {"DENDY": 50, "NTSC": 60}
 # NTSC by default: the original NES game runs at 60 fps, everything (tanks, bullets, animations) is 1.2x
 # faster than on a PAL Dendy clone
-NES_VERSION = "NTSC"
 GAME_FRAME_TIMING = 50	# frames per second of this game: frame rate of the chosen console (see applyNesVersion)
 GAME_OVER_SCREEN_TIME = 4000	# ms the game over screen stays when there is no music to wait for
+
+
+# CHEATS
+START_LEVEL = 1
+# NES_VERSION = "NTSC"
+NES_VERSION = "DENDY"     # 全局 0.8 倍速！50fps vs 60fps，所有坦克子弹动画一起变
+# FORTRESS_FOREVER = 0
+FORTRESS_FOREVER = 1            # 基地钢墙永不消失
+PLAYER_INFINITE_ARMOR = 0
+# PLAYER_INFINITE_LIVES = False
+PLAYER_INFINITE_LIVES = True    # 命无限——炸了就复活，专注按键不心疼
+INFINITE_HEALTH_FOR_ALL = False	# if True overrides PLAYER_INFINITE_ARMOR
+INFINITE_BONUSES = False
+# INFINITE_BONUSES = True        # 满屏道具练拾取
+# ENEMY_AI = "CLASSIC"
+ENEMY_AI = "SMART"        # 对方会找掩体、团队围剿、躲子弹
+# START_SUPERPOWER = None
+START_SUPERPOWER = 2        # 出场即 3 星：快弹+双发+清砖（注释说 5 星还有前装甲）
+
+
 
 def nesFrames(frames):
 	""" Duration of n NES frames in ms """
@@ -84,14 +102,6 @@ EXTREME_MODE = False
 GOOD_MODE = True
 DEBUG_MODE = False
 
-# CHEATS
-START_LEVEL = 1
-FORTRESS_FOREVER = 0
-PLAYER_INFINITE_ARMOR = 0
-PLAYER_INFINITE_LIVES = False
-INFINITE_HEALTH_FOR_ALL = False	# if True overrides PLAYER_INFINITE_ARMOR
-INFINITE_BONUSES = False
-
 # GAME MECHANICS
 BONUS_FREQ = 4 # enemy tanks carrying a bonus: every n-th ...
 BONUS_TANK_OFFSET = 3	# ... when n enemies left before its spawn % BONUS_FREQ == offset (NES: 7 and 3 = 4th, 11th, 18th tank)
@@ -142,7 +152,6 @@ PLAYER_START_SUPERPOWER = 0	# NES: no stars, normal bullets
 # START STARS (settings screen): stars every player starts a life with, None - the value of the difficulty preset.
 # Stars: 1 faster bullets, 2 two bullets, 3 clears trees, 4 destroys steel, 5 three bullets and frontal armor,
 # 6 clears everything in one shot
-START_SUPERPOWER = None
 MAX_START_SUPERPOWER = 6
 PLAYER_START_LIFE = 3	# NES: 3 (sidebar shows lives left: 2)
 PLAYER_START_HEALTH = 100
@@ -239,7 +248,6 @@ SMART_BEHIND_BONUS = 6	# hunting tank: place behind the player costs less
 SMART_CASTLE_RUSH_DIST = 11	# cells between player and castle: one tank rushes the castle
 SMART_DIVERSION_MIN_TANKS = 3	# attack of at least n tanks (gathering: more than n): one of them (not fast) goes for the castle
 SMART_ISOLATED_DIST = 10	# cells from castle and partner: fast tanks hunt the player instead of hiding
-ENEMY_AI = "CLASSIC"
 
 # BOT: computer partner of one human player ("1 PLAYER + BOT"), drives player 2 tank with the same speed and bullets
 BOT_REACTION_FRAMES = 8	# bot fires after enemy was in its line of fire for n frames (1 frame = 20 ms)
