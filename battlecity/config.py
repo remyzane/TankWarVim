@@ -39,6 +39,7 @@ ENABLE_NEW_ENEMIES = False  # 关掉隐身/迫击炮/Boss 三种新敌人
 # PLAYER_TURN_ASSIST = True
 PLAYER_TURN_ASSIST = False  # 转向是不偏离位置
 射击键 = pygame.K_s
+持续开火 = True
 
 
 def nesFrames(frames):

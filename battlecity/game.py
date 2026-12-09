@@ -1415,7 +1415,7 @@ class Game(MenuMixin, SettingsMixin, EditorMixin, ScreensMixin):
 								pass
 							else:
 								if index == 0:
-									player.fire_pressed = False
+									player.fire_pressed = config.持续开火
 								elif index == 1:
 									player.pressed[0] = False
 								elif index == 2:
