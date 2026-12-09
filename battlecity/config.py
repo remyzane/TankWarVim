@@ -26,14 +26,19 @@ FORTRESS_FOREVER = 1            # 基地钢墙永不消失
 PLAYER_INFINITE_ARMOR = 0
 # PLAYER_INFINITE_LIVES = False
 PLAYER_INFINITE_LIVES = True    # 命无限——炸了就复活，专注按键不心疼
-INFINITE_HEALTH_FOR_ALL = False	# if True overrides PLAYER_INFINITE_ARMOR
+# INFINITE_HEALTH_FOR_ALL = False	# if True overrides PLAYER_INFINITE_ARMOR
+INFINITE_HEALTH_FOR_ALL = True  # 血无限（包括敌方坦克）
 INFINITE_BONUSES = False
 # INFINITE_BONUSES = True        # 满屏道具练拾取
 # ENEMY_AI = "CLASSIC"
 ENEMY_AI = "SMART"        # 对方会找掩体、团队围剿、躲子弹
 # START_SUPERPOWER = None
 START_SUPERPOWER = 2        # 出场即 3 星：快弹+双发+清砖（注释说 5 星还有前装甲）
-
+# ENABLE_NEW_ENEMIES = True
+ENABLE_NEW_ENEMIES = False  # 关掉隐身/迫击炮/Boss 三种新敌人
+# PLAYER_TURN_ASSIST = True
+PLAYER_TURN_ASSIST = False  # 转向是不偏离位置
+射击键 = pygame.K_s
 
 
 def nesFrames(frames):
@@ -128,7 +133,6 @@ ENEMY_GRID_PAUSE_CHANCE = 1 / 32.0	# NES: enemy on 8 px grid spends a move choos
 HEAD_SHIELD_WHEN_PROTECTED = True	# protected player tank isn't hurt by bullets hitting its front
 ENABLE_PLAYER_PROTECTION = True	# player gets frontal armor at superpower 5
 # turning into a narrow passage between cells: tank slides sideways to the open grid line (n px at most)
-PLAYER_TURN_ASSIST = True
 # NES: a tank in its spawn animation occupies its cells and blocks other tanks
 SPAWNING_TANKS_BLOCK = True
 PLAYER_TURN_ASSIST_PX = 16
@@ -167,7 +171,7 @@ PLAYER_BULLETS_PRIORITY = False
 # CONTROLS: fire, up, right, down, left for players 1 and 2 (player 3 uses gamepad only)
 # can be changed on settings screen
 DEFAULT_PLAYER_CONTROLS = [
-	[pygame.K_x, pygame.K_k, pygame.K_l, pygame.K_j, pygame.K_h],
+	[射击键, pygame.K_k, pygame.K_l, pygame.K_j, pygame.K_h],
 	[pygame.K_RSHIFT, pygame.K_UP, pygame.K_RIGHT, pygame.K_DOWN, pygame.K_LEFT],
 ]
 PLAYER_CONTROLS = [list(controls) for controls in DEFAULT_PLAYER_CONTROLS]
@@ -328,7 +332,6 @@ DEMO_IDLE_TIME = 20000
 DEMO_TIME = 40000
 
 # NEW ENEMIES (disabled in CLASSIC preset)
-ENABLE_NEW_ENEMIES = True
 NEW_ENEMIES_FROM_STAGE = 5	# stealth and mortar tanks appear from this stage (wave)
 BOSS_EVERY_STAGES = 5	# boss is the last enemy of every n-th stage (wave)
 BOSS_HEALTH = 2000

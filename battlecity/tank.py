@@ -162,7 +162,7 @@ class Tank():
 		self.bonus = None
 
 		# navigation keys: fire, up, right, down, left
-		self.controls = [pygame.K_x, pygame.K_k, pygame.K_l, pygame.K_j, pygame.K_h]
+		self.controls = [config.射击键, pygame.K_k, pygame.K_l, pygame.K_j, pygame.K_h]
 
 		# currently pressed buttons (navigation only)
 		self.pressed = [False] * 4
@@ -615,7 +615,7 @@ class Tank():
 				return True
 
 		if not friendly_fire:
-			if not config.INFINITE_HEALTH_FOR_ALL:
+			if not config.INFINITE_HEALTH_FOR_ALL or self.side == self.SIDE_ENEMY:  # 修复：无限血模式只适用于我方坦克
 				self.health -= damage
 				self.updateSprites()
 				self.reveal_frames = config.STEALTH_REVEAL_FRAMES
